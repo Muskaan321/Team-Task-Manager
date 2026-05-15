@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-surface font-body text-ink antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(103, 232, 249, 0.1), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.12), transparent 28%),
+    linear-gradient(160deg, #0b0f18 0%, #111621 45%, #141b28 100%);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.neu-panel {
+  @apply rounded-[2rem] border border-white/5 bg-panel;
+  box-shadow:
+    18px 18px 34px rgba(7, 10, 18, 0.72),
+    -14px -14px 28px rgba(36, 44, 63, 0.72);
+}
+
+.neu-inset {
+  @apply rounded-[1.75rem] border border-white/5 bg-panelAlt;
+  box-shadow:
+    inset 10px 10px 18px rgba(7, 10, 18, 0.68),
+    inset -8px -8px 18px rgba(36, 44, 63, 0.7);
+}
+
+.glass-panel {
+  @apply neu-panel;
+}
+
+.input {
+  @apply w-full rounded-[1.35rem] border border-white/5 bg-panelAlt px-4 py-3 text-sm text-white outline-none transition focus:border-accent focus:text-white;
+  box-shadow:
+    inset 10px 10px 18px rgba(7, 10, 18, 0.68),
+    inset -8px -8px 18px rgba(36, 44, 63, 0.7);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-[1.35rem] border px-4 py-3 font-semibold transition hover:-translate-y-0.5 hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+  border-color: rgba(186, 230, 253, 0.1);
+  background: linear-gradient(145deg, #1b3658, #182f4d);
+  color: #d8f3ff;
+  box-shadow:
+    12px 12px 28px rgba(7, 10, 18, 0.5),
+    -10px -10px 24px rgba(34, 42, 60, 0.65);
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-[1.35rem] border border-white/5 bg-panelAlt px-4 py-3 font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:text-white;
+  box-shadow:
+    12px 12px 28px rgba(7, 10, 18, 0.5),
+    -10px -10px 24px rgba(34, 42, 60, 0.65);
+}
+
+.neu-chip {
+  @apply rounded-full border border-white/5 bg-panelAlt px-4 py-2 text-sm text-slate-200;
+  box-shadow:
+    12px 12px 28px rgba(7, 10, 18, 0.5),
+    -10px -10px 24px rgba(34, 42, 60, 0.65);
+}
+
+.neu-card {
+  @apply rounded-[1.75rem] border border-white/5 bg-panelAlt p-5;
+  box-shadow:
+    12px 12px 28px rgba(7, 10, 18, 0.5),
+    -10px -10px 24px rgba(34, 42, 60, 0.65);
+}
+
+::selection {
+  @apply bg-accent/40 text-white;
+}
