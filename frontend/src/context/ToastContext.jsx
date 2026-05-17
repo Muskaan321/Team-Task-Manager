@@ -8,7 +8,7 @@ export function ToastProvider({ children }) {
   const removeToast = (id) => setToasts((current) => current.filter((toast) => toast.id !== id));
 
   const pushToast = (type, message) => {
-    const id = crypto.randomUUID();
+    const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     setToasts((current) => [...current, { id, type, message }]);
     window.setTimeout(() => removeToast(id), 3500);
   };
